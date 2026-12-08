@@ -208,7 +208,7 @@ application.layout = ({ request, response, head, body }) => {
     }
 
     h2 {
-      font-weight: 700;
+      font-weight: var(--font-weight--700);
     }
 
     hr {
@@ -219,7 +219,7 @@ application.layout = ({ request, response, head, body }) => {
     small {
       font-size: var(--font-size--0-75rem);
       line-height: var(--font-size--0-75rem--line-height);
-      font-weight: 700;
+      font-weight: var(--font-weight--700);
       color: light-dark(var(--color--slate--500), var(--color--slate--500));
     }
   `;
@@ -323,7 +323,7 @@ application.layout = ({ request, response, head, body }) => {
               css="${css`
                 font-size: var(--font-size--1-125rem);
                 line-height: var(--font-size--0-875rem--line-height);
-                font-weight: 700;
+                font-weight: var(--font-weight--700);
               `}"
             >
               <a
