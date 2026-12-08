@@ -281,7 +281,7 @@ application.layout = ({ request, response, head, body }) => {
                     width: max-content;
                     max-width: min(
                       calc(100% - var(--size--2rem)),
-                      var(--size--96)
+                      var(--size--24rem)
                     );
                     padding: var(--size--0-25rem) var(--size--0-5rem);
                     border: var(--border-width--1) solid
