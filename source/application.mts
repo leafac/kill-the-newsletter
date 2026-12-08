@@ -165,12 +165,12 @@ application.layout = ({ request, response, head, body }) => {
     input[type="text"],
     button {
       background-color: light-dark(
-        var(--color--slate--50),
-        var(--color--slate--950)
+        var(--color--slate--10),
+        var(--color--slate--0)
       );
       padding: var(--size--1) var(--size--2);
       border: var(--border-width--1) solid
-        light-dark(var(--color--slate--400), var(--color--slate--600));
+        light-dark(var(--color--slate--6), var(--color--slate--4));
       border-radius: var(--border-radius--1);
       transition-property: var(--transition-property--colors);
       transition-duration: var(--transition-duration--150);
@@ -179,8 +179,8 @@ application.layout = ({ request, response, head, body }) => {
       );
       &:focus-within {
         border-color: light-dark(
-          var(--color--blue--500),
-          var(--color--blue--500)
+          var(--color--blue--5),
+          var(--color--blue--5)
         );
       }
     }
@@ -192,7 +192,7 @@ application.layout = ({ request, response, head, body }) => {
     a {
       cursor: pointer;
       text-decoration: underline;
-      color: light-dark(var(--color--blue--500), var(--color--blue--500));
+      color: light-dark(var(--color--blue--5), var(--color--blue--5));
       transition-property: var(--transition-property--colors);
       transition-duration: var(--transition-duration--150);
       transition-timing-function: var(
@@ -200,10 +200,10 @@ application.layout = ({ request, response, head, body }) => {
       );
       &:hover,
       &:focus-within {
-        color: light-dark(var(--color--blue--400), var(--color--blue--400));
+        color: light-dark(var(--color--blue--6), var(--color--blue--6));
       }
       &:active {
-        color: light-dark(var(--color--blue--600), var(--color--blue--600));
+        color: light-dark(var(--color--blue--4), var(--color--blue--4));
       }
     }
 
@@ -213,14 +213,14 @@ application.layout = ({ request, response, head, body }) => {
 
     hr {
       border-bottom: var(--border-width--1) solid
-        light-dark(var(--color--slate--200), var(--color--slate--800));
+        light-dark(var(--color--slate--8), var(--color--slate--2));
     }
 
     small {
       font-size: var(--font-size--0-75rem);
       line-height: var(--font-size--0-75rem--line-height);
       font-weight: var(--font-weight--700);
-      color: light-dark(var(--color--slate--500), var(--color--slate--500));
+      color: light-dark(var(--color--slate--5), var(--color--slate--5));
     }
   `;
 
@@ -271,12 +271,12 @@ application.layout = ({ request, response, head, body }) => {
                   key="flash"
                   css="${css`
                     color: light-dark(
-                      var(--color--green--800),
-                      var(--color--green--200)
+                      var(--color--green--2),
+                      var(--color--green--8)
                     );
                     background-color: light-dark(
-                      var(--color--green--50),
-                      var(--color--green--950)
+                      var(--color--green--10),
+                      var(--color--green--0)
                     );
                     width: max-content;
                     max-width: min(
@@ -286,8 +286,8 @@ application.layout = ({ request, response, head, body }) => {
                     padding: var(--size--1) var(--size--2);
                     border: var(--border-width--1) solid
                       light-dark(
-                        var(--color--green--400),
-                        var(--color--green--600)
+                        var(--color--green--6),
+                        var(--color--green--4)
                       );
                     border-radius: var(--border-radius--1);
                     margin: var(--size--0) auto;
@@ -895,8 +895,8 @@ application.webServer?.push({
               <p
                 css="${css`
                   color: light-dark(
-                    var(--color--red--500),
-                    var(--color--red--500)
+                    var(--color--red--5),
+                    var(--color--red--5)
                   );
                 `}"
               >
