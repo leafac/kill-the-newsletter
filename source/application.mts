@@ -168,7 +168,7 @@ application.layout = ({ request, response, head, body }) => {
         var(--color--slate--10),
         var(--color--slate--0)
       );
-      padding: var(--size--1) var(--size--2);
+      padding: var(--size--0-25rem) var(--size--2);
       border: var(--border-width--1) solid
         light-dark(var(--color--slate--6), var(--color--slate--4));
       border-radius: var(--border-radius--1);
@@ -283,7 +283,7 @@ application.layout = ({ request, response, head, body }) => {
                       calc(100% - var(--size--8)),
                       var(--size--96)
                     );
-                    padding: var(--size--1) var(--size--2);
+                    padding: var(--size--0-25rem) var(--size--2);
                     border: var(--border-width--1) solid
                       light-dark(
                         var(--color--green--6),
