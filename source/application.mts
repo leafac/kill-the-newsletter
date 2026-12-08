@@ -217,8 +217,8 @@ application.layout = ({ request, response, head, body }) => {
     }
 
     small {
-      font-size: var(--font-size--3);
-      line-height: var(--font-size--3--line-height);
+      font-size: var(--font-size--0-75rem);
+      line-height: var(--font-size--0-75rem--line-height);
       font-weight: 700;
       color: light-dark(var(--color--slate--500), var(--color--slate--500));
     }
@@ -253,8 +253,8 @@ application.layout = ({ request, response, head, body }) => {
       <body
         css="${css`
           font-family: "Roboto Flex Variable", var(--font-family--sans-serif);
-          font-size: var(--font-size--3-5);
-          line-height: var(--font-size--3-5--line-height);
+          font-size: var(--font-size--0-875rem);
+          line-height: var(--font-size--0-875rem--line-height);
           color: light-dark(var(--color--black), var(--color--white));
           background-color: light-dark(
             var(--color--white),
@@ -321,8 +321,8 @@ application.layout = ({ request, response, head, body }) => {
           <div>
             <div
               css="${css`
-                font-size: var(--font-size--4-5);
-                line-height: var(--font-size--3-5--line-height);
+                font-size: var(--font-size--1-125rem);
+                line-height: var(--font-size--0-875rem--line-height);
                 font-weight: 700;
               `}"
             >
