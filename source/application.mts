@@ -260,7 +260,7 @@ application.layout = ({ request, response, head, body }) => {
             var(--color--white),
             var(--color--black)
           );
-          padding: var(--size--4) var(--size--4);
+          padding: var(--size--1rem) var(--size--1rem);
         `}"
       >
         $${(() => {
@@ -315,7 +315,7 @@ application.layout = ({ request, response, head, body }) => {
             margin: var(--size--0rem) auto;
             display: flex;
             flex-direction: column;
-            gap: var(--size--4);
+            gap: var(--size--1rem);
           `}"
         >
           <div>
@@ -834,7 +834,7 @@ application.webServer?.push({
             css="${css`
               display: flex;
               flex-direction: column;
-              gap: var(--size--4);
+              gap: var(--size--1rem);
             `}"
           >
             <div>
@@ -887,7 +887,7 @@ application.webServer?.push({
             css="${css`
               display: flex;
               flex-direction: column;
-              gap: var(--size--4);
+              gap: var(--size--1rem);
             `}"
           >
             <div>
