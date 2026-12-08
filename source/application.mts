@@ -311,7 +311,7 @@ application.layout = ({ request, response, head, body }) => {
         <div
           key="${request.URL.pathname}"
           css="${css`
-            max-width: var(--size--144);
+            max-width: var(--size--36rem);
             margin: var(--size--0rem) auto;
             display: flex;
             flex-direction: column;
