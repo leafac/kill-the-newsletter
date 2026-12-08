@@ -169,9 +169,9 @@ application.layout = ({ request, response, head, body }) => {
         var(--color--slate--0)
       );
       padding: var(--size--0-25rem) var(--size--0-5rem);
-      border: var(--border-width--1) solid
+      border: var(--border-width--1px) solid
         light-dark(var(--color--slate--6), var(--color--slate--4));
-      border-radius: var(--border-radius--1);
+      border-radius: var(--border-radius--0-25rem);
       transition-property: var(--transition-property--colors);
       transition-duration: var(--transition-duration--150);
       transition-timing-function: var(
@@ -212,7 +212,7 @@ application.layout = ({ request, response, head, body }) => {
     }
 
     hr {
-      border-bottom: var(--border-width--1) solid
+      border-bottom: var(--border-width--1px) solid
         light-dark(var(--color--slate--8), var(--color--slate--2));
     }
 
@@ -284,12 +284,12 @@ application.layout = ({ request, response, head, body }) => {
                       var(--size--24rem)
                     );
                     padding: var(--size--0-25rem) var(--size--0-5rem);
-                    border: var(--border-width--1) solid
+                    border: var(--border-width--1px) solid
                       light-dark(
                         var(--color--green--6),
                         var(--color--green--4)
                       );
-                    border-radius: var(--border-radius--1);
+                    border-radius: var(--border-radius--0-25rem);
                     margin: var(--size--0rem) auto;
                     box-shadow: var(--box-shadow--4);
                     position: fixed;
