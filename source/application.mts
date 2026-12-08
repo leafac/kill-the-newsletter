@@ -290,7 +290,7 @@ application.layout = ({ request, response, head, body }) => {
                         var(--color--green--4)
                       );
                     border-radius: var(--border-radius--1);
-                    margin: var(--size--0) auto;
+                    margin: var(--size--0rem) auto;
                     box-shadow: var(--box-shadow--4);
                     position: fixed;
                     top: var(--size--8);
@@ -312,7 +312,7 @@ application.layout = ({ request, response, head, body }) => {
           key="${request.URL.pathname}"
           css="${css`
             max-width: var(--size--144);
-            margin: var(--size--0) auto;
+            margin: var(--size--0rem) auto;
             display: flex;
             flex-direction: column;
             gap: var(--size--4);
