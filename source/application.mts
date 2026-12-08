@@ -168,7 +168,7 @@ application.layout = ({ request, response, head, body }) => {
         var(--color--slate--10),
         var(--color--slate--0)
       );
-      padding: var(--size--0-25rem) var(--size--2);
+      padding: var(--size--0-25rem) var(--size--0-5rem);
       border: var(--border-width--1) solid
         light-dark(var(--color--slate--6), var(--color--slate--4));
       border-radius: var(--border-radius--1);
@@ -283,7 +283,7 @@ application.layout = ({ request, response, head, body }) => {
                       calc(100% - var(--size--8)),
                       var(--size--96)
                     );
-                    padding: var(--size--0-25rem) var(--size--2);
+                    padding: var(--size--0-25rem) var(--size--0-5rem);
                     border: var(--border-width--1) solid
                       light-dark(
                         var(--color--green--6),
@@ -294,8 +294,8 @@ application.layout = ({ request, response, head, body }) => {
                     box-shadow: var(--box-shadow--4);
                     position: fixed;
                     top: var(--size--8);
-                    left: var(--size--2);
-                    right: var(--size--2);
+                    left: var(--size--0-5rem);
+                    right: var(--size--0-5rem);
                     z-index: 1500;
                   `}"
                   javascript="${javascript`
@@ -334,7 +334,7 @@ application.layout = ({ request, response, head, body }) => {
                     color: light-dark(var(--color--black), var(--color--white));
                   }
                   display: inline-flex;
-                  gap: var(--size--2);
+                  gap: var(--size--0-5rem);
                 `}"
               >
                 <div>
@@ -479,7 +479,7 @@ application.webServer?.push({
             action="/feeds"
             css="${css`
               display: flex;
-              gap: var(--size--2);
+              gap: var(--size--0-5rem);
               @media (max-width: 400px) {
                 flex-direction: column;
               }
@@ -737,7 +737,7 @@ application.webServer?.push({
             <div
               css="${css`
                 display: flex;
-                gap: var(--size--2);
+                gap: var(--size--0-5rem);
                 @media (max-width: 400px) {
                   flex-direction: column;
                 }
@@ -782,7 +782,7 @@ application.webServer?.push({
             <div
               css="${css`
                 display: flex;
-                gap: var(--size--2);
+                gap: var(--size--0-5rem);
                 @media (max-width: 400px) {
                   flex-direction: column;
                 }
