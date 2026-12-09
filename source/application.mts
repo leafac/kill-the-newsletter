@@ -291,7 +291,7 @@ application.layout = ({ request, response, head, body }) => {
                       );
                     border-radius: var(--border-radius--0-25rem);
                     margin: var(--size--0rem) auto;
-                    box-shadow: var(--box-shadow--4);
+                    box-shadow: var(--box-shadow--3);
                     position: fixed;
                     top: var(--size--2rem);
                     left: var(--size--0-5rem);
