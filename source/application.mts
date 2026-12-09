@@ -296,7 +296,7 @@ application.layout = ({ request, response, head, body }) => {
                     top: var(--size--2rem);
                     left: var(--size--0-5rem);
                     right: var(--size--0-5rem);
-                    z-index: 1500;
+                    z-index: var(--z-index--flash);
                   `}"
                   javascript="${javascript`
                     await utilities.sleep(5 * 1000);
