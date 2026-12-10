@@ -178,10 +178,7 @@ application.layout = ({ request, response, head, body }) => {
         --transition-timing-function--ease-in-out
       );
       &:focus-within {
-        border-color: light-dark(
-          var(--color--blue--5),
-          var(--color--blue--5)
-        );
+        border-color: light-dark(var(--color--blue--5), var(--color--blue--5));
       }
     }
 
@@ -285,10 +282,7 @@ application.layout = ({ request, response, head, body }) => {
                     );
                     padding: var(--size--0-25rem) var(--size--0-5rem);
                     border: var(--border-width--1px) solid
-                      light-dark(
-                        var(--color--green--6),
-                        var(--color--green--4)
-                      );
+                      light-dark(var(--color--green--6), var(--color--green--4));
                     border-radius: var(--border-radius--0-25rem);
                     margin: var(--size--0rem) auto;
                     box-shadow: var(--box-shadow--3);
@@ -299,6 +293,7 @@ application.layout = ({ request, response, head, body }) => {
                     z-index: var(--z-index--flash);
                   `}"
                   javascript="${javascript`
+                    this.morph = false;
                     await utilities.sleep(5 * 1000);
                     this.remove();
                   `}"
@@ -894,10 +889,7 @@ application.webServer?.push({
               <h2>Delete feed</h2>
               <p
                 css="${css`
-                  color: light-dark(
-                    var(--color--red--5),
-                    var(--color--red--5)
-                  );
+                  color: light-dark(var(--color--red--5), var(--color--red--5));
                 `}"
               >
                 <i class="bi bi-exclamation-triangle-fill"></i> This action
