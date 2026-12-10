@@ -173,7 +173,7 @@ application.layout = ({ request, response, head, body }) => {
         light-dark(var(--color--slate--6), var(--color--slate--4));
       border-radius: var(--border-radius--0-25rem);
       transition-property: var(--transition-property--colors);
-      transition-duration: var(--transition-duration--150);
+      transition-duration: var(--transition-duration--150ms);
       transition-timing-function: var(
         --transition-timing-function--ease-in-out
       );
@@ -194,7 +194,7 @@ application.layout = ({ request, response, head, body }) => {
       text-decoration: underline;
       color: light-dark(var(--color--blue--5), var(--color--blue--5));
       transition-property: var(--transition-property--colors);
-      transition-duration: var(--transition-duration--150);
+      transition-duration: var(--transition-duration--150ms);
       transition-timing-function: var(
         --transition-timing-function--ease-in-out
       );
