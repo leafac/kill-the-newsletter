@@ -266,32 +266,6 @@ application.layout = ({ request, response, head, body }) => {
             ? html`
                 <div
                   key="flash"
-                  css="${css`
-                    color: light-dark(
-                      var(--color--green--2),
-                      var(--color--green--8)
-                    );
-                    background-color: light-dark(
-                      var(--color--green--10),
-                      var(--color--green--0)
-                    );
-                    width: max-content;
-                    max-width: min(
-                      calc(100% - var(--size--2rem)),
-                      var(--size--24rem)
-                    );
-                    padding: var(--size--0-25rem) var(--size--0-5rem);
-                    border: var(--border-width--1px) solid
-                      light-dark(var(--color--green--6), var(--color--green--4));
-                    border-radius: var(--border-radius--0-25rem);
-                    margin: var(--size--0rem) auto;
-                    box-shadow: var(--box-shadow--3);
-                    position: fixed;
-                    top: var(--size--2rem);
-                    left: var(--size--0-5rem);
-                    right: var(--size--0-5rem);
-                    z-index: var(--z-index--flash);
-                  `}"
                   javascript="${javascript`
                     this.morph = false;
                     await utilities.sleep(5 * 1000);
@@ -966,7 +940,9 @@ application.webServer?.push({
         where "id" = ${request.state.feed.id};
       `,
     );
-    response.setFlash!(html`Feed settings updated successfully.`);
+    response.setFlash!(html`
+      <div class="flash--green">Feed settings updated successfully.</div>
+    `);
     response.redirect!();
   },
 });
@@ -1013,7 +989,9 @@ application.webServer?.push({
         `,
       );
     });
-    response.setFlash!(html`Feed deleted successfully.`);
+    response.setFlash!(html`
+      <div class="flash--green">Feed deleted successfully.</div>
+    `);
     response.redirect!("/");
   },
 });
