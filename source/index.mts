@@ -84,10 +84,12 @@ node.childProcessKeepAlive(() =>
   ),
 );
 
-caddy.start({
-  ...application.userConfiguration,
-  ...application.applicationConfiguration,
-  untrustedStaticFilesRoots: [
-    `/files/* "${application.userConfiguration.dataDirectory}"`,
-  ],
-});
+node.childProcessKeepAlive(() =>
+  caddy.start({
+    ...application.userConfiguration,
+    ...application.applicationConfiguration,
+    untrustedStaticFilesRoots: [
+      `/files/* "${application.userConfiguration.dataDirectory}"`,
+    ],
+  }),
+);
