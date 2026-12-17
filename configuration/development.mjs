@@ -6,11 +6,11 @@ export default {
   tls: {
     key: path.join(
       caddy.dataDirectory(),
-      `certificates/local/localhost/localhost.key`,
+      "certificates/local/localhost/localhost.key",
     ),
     certificate: path.join(
       caddy.dataDirectory(),
-      `certificates/local/localhost/localhost.crt`,
+      "certificates/local/localhost/localhost.crt",
     ),
   },
   environment: "development",
