@@ -1,5 +1,5 @@
 {
-  "extends": "@radically-straightforward/typescript",
+  "extends": "radically-straightforward",
   "include": ["source/**/*"],
   "compilerOptions": {
     "rootDir": "./source/",
