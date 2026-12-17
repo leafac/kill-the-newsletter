@@ -9,7 +9,7 @@
     "crypto-random-string": "^6.0.0",
     "linkedom": "^0.18.15",
     "postal-mime": "^4.2.1",
-    "radically-straightforward": "^1.0.0",
+    "radically-straightforward": "^1.0.1",
     "smtp-server": "^3.22.0"
   },
   "devDependencies": {
