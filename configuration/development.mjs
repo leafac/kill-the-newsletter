@@ -1,5 +1,5 @@
 import path from "node:path";
-import * as caddy from "@radically-straightforward/caddy";
+import * as caddy from "radically-straightforward/caddy";
 
 export default {
   hostname: process.env.HOSTNAME ?? "localhost",
