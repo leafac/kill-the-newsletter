@@ -1,6 +1,6 @@
 import path from "node:path";
 import nodemailer from "nodemailer";
-import html from "@radically-straightforward/html";
+import html from "radically-straightforward/html";
 
 await nodemailer
   .createTransport({

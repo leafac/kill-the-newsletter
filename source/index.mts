@@ -1,7 +1,7 @@
 import path from "node:path";
 import childProcess from "node:child_process";
-import * as node from "@radically-straightforward/node";
-import * as caddy from "@radically-straightforward/caddy";
+import * as node from "radically-straightforward/node";
+import * as caddy from "radically-straightforward/caddy";
 
 const applicationJSON = childProcess.spawnSync(
   process.argv[0],
