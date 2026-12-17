@@ -1,5 +1,5 @@
 {
-  "extends": "radically-straightforward",
+  "extends": "radically-straightforward/tsconfig.json",
   "include": ["source/**/*"],
   "compilerOptions": {
     "rootDir": "./source/",
