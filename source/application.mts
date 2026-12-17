@@ -158,7 +158,7 @@ process.once("beforeExit", () => {
 
 application.layout = ({ request, response, head, body }) => {
   css`
-    @import "@radically-straightforward/javascript/static/index.css";
+    @import "radically-straightforward/static/index.css";
     @import "@fontsource-variable/roboto-flex/slnt.css";
     @import "bootstrap-icons/font/bootstrap-icons.css";
 
@@ -222,8 +222,8 @@ application.layout = ({ request, response, head, body }) => {
   `;
 
   javascript`
-    import * as javascript from "@radically-straightforward/javascript/static/index.mjs";
-    import * as utilities from "@radically-straightforward/utilities";
+    import * as javascript from "radically-straightforward/static/index.mjs";
+    import * as utilities from "radically-straightforward/utilities";
   `;
 
   return html`
@@ -731,7 +731,7 @@ application.webServer?.push({
                 <button
                   type="button"
                   javascript="${javascript`
-                    const popover = javascript.popover({ element: this, trigger: "none" });
+                    const popover = radicallyStraightforward.popover({ element: this, trigger: "none" });
                     this.onclick = async () => {
                       await navigator.clipboard.writeText(${`${request.state.feed.publicId}@${application.userConfiguration.hostname}`});
                       popover.showPopover();
@@ -776,7 +776,7 @@ application.webServer?.push({
                 <button
                   type="button"
                   javascript="${javascript`
-                    const popover = javascript.popover({ element: this, trigger: "none" });
+                    const popover = radicallyStraightforward.popover({ element: this, trigger: "none" });
                     this.onclick = async () => {
                       await navigator.clipboard.writeText(${`https://${
                         application.userConfiguration.hostname
@@ -839,7 +839,7 @@ application.webServer?.push({
                       new URL(this.value);
                     }
                     catch {
-                      throw new javascript.ValidationError("Invalid URL.");
+                      throw new radicallyStraightforward.ValidationError("Invalid URL.");
                     }
                   };
                 `}"
@@ -887,7 +887,7 @@ application.webServer?.push({
                 javascript="${javascript`
                   this.onvalidate = () => {
                     if (this.value !== ${request.state.feed.title})
-                      throw new javascript.ValidationError(${`Incorrect feed title confirmation: “${request.state.feed.title}”`});
+                      throw new radicallyStraightforward.ValidationError(${`Incorrect feed title confirmation: “${request.state.feed.title}”`});
                   };
                 `}"
               />
