@@ -222,7 +222,7 @@ application.layout = ({ request, response, head, body }) => {
   `;
 
   javascript`
-    import * as javascript from "radically-straightforward/static/index.mjs";
+    import * as radicallyStraightforward from "radically-straightforward/static/index.mjs";
     import * as utilities from "radically-straightforward/utilities";
   `;
 
