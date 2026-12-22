@@ -20,6 +20,8 @@
     "nodemailer": "^11.1.0",
     "nodemon": "^3.1.14",
     "prettier": "^3.10.3",
+    "prettier-plugin-embed": "^0.8.2",
+    "prettier-plugin-sql": "^0.20.0",
     "typescript": "^7.1.2"
   },
   "allowScripts": {
@@ -27,5 +29,10 @@
     "radically-straightforward": true,
     "esbuild": true
   },
-  "prettier": {}
+  "prettier": {
+    "plugins": [
+      "prettier-plugin-embed",
+      "prettier-plugin-sql"
+    ]
+  }
 }
