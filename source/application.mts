@@ -228,11 +228,7 @@ application.layout = ({ request, response, head, body }) => {
 
   return html`
     <!doctype html>
-    <html
-      css="${css`
-        color-scheme: light dark;
-      `}"
-    >
+    <html css="${css` color-scheme: light dark; `}">
       <head>
         <meta
           name="description"
@@ -326,110 +322,97 @@ application.layout = ({ request, response, head, body }) => {
   `;
 };
 
-application.partials.feed = ({ feed, feedEntries }) =>
-  html`<?xml version="1.0" encoding="utf-8"?>
-    <feed xmlns="http://www.w3.org/2005/Atom">
-      <id>urn:kill-the-newsletter:${feed.publicId}</id>
-      <link
-        rel="self"
-        href="https://${
-          application.userConfiguration.hostname
-        }/feeds/${feed.publicId}.xml"
-      />
-      <link
-        rel="hub"
-        href="https://${
-          application.userConfiguration.hostname
-        }/feeds/${feed.publicId}/websub"
-      />
-      $${
-        typeof feed.icon === "string" || typeof feed.emailIcon === "string"
-          ? html`<icon
-              >${
-                feed.icon ??
-                feed.emailIcon ??
-                (() => {
-                  throw new Error();
-                })()
-              }</icon
-            >`
-          : html``
-      }
-      <updated
-        >${feedEntries[0]?.createdAt ?? "2000-01-01T00:00:00.000Z"}</updated
-      >
-      <title>${feed.title}</title>
-      $${feedEntries.map(
-        (feedEntry) => html`
-          <entry>
-            <id>urn:kill-the-newsletter:${feedEntry.publicId}</id>
-            <link
-              rel="alternate"
-              type="text/html"
-              href="https://${
-                application.userConfiguration.hostname
-              }/feeds/${feed.publicId}/entries/${feedEntry.publicId}.html"
-            />
-            $${application.database
-              .all<{
-                publicId: string;
-                type: string;
-                length: number;
-                name: string;
-              }>(
-                sql`
-                  select
-                    "feedEntryEnclosures"."publicId" as "publicId",
-                    "feedEntryEnclosures"."type" as "type",
-                    "feedEntryEnclosures"."length" as "length",
-                    "feedEntryEnclosures"."name" as "name"
-                  from "feedEntryEnclosures"
-                  join "feedEntryEnclosureLinks" on
-                    "feedEntryEnclosureLinks"."feedEntry" = ${feedEntry.id} and
-                    "feedEntryEnclosures"."id" = "feedEntryEnclosureLinks"."feedEntryEnclosure";
-                `,
-              )
-              .map(
-                (feedEntryEnclosure) => html`
-                  <link
-                    rel="enclosure"
-                    type="${feedEntryEnclosure.type}"
-                    length="${String(feedEntryEnclosure.length)}"
-                    href="https://${
-                      application.userConfiguration.hostname
-                    }/files/${feedEntryEnclosure.publicId}/${feedEntryEnclosure.name}"
-                  />
-                `,
-              )}
-            <published>${feedEntry.createdAt}</published>
-            <updated>${feedEntry.createdAt}</updated>
-            <author>
-              <name>${feedEntry.author ?? "Kill the Newsletter!"}</name>
-              <email
-                >${feedEntry.author ?? "kill-the-newsletter@leafac.com"}</email
-              >
-            </author>
-            <title>${feedEntry.title}</title>
-            <content type="html">
-              ${feedEntry.content}
-              ${html`
-                <hr />
-                <p>
-                  <small>
-                    <a
-                      href="https://${
-                        application.userConfiguration.hostname
-                      }/feeds/${feed.publicId}"
-                      >Kill the Newsletter! feed settings</a
-                    >
-                  </small>
-                </p>
-              `}
-            </content>
-          </entry>
-        `,
-      )}
-    </feed>`;
+application.partials.feed = ({
+  feed,
+  feedEntries,
+}) => html`<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>urn:kill-the-newsletter:${feed.publicId}</id>
+  <link
+    rel="self"
+    href="https://${application.userConfiguration
+      .hostname}/feeds/${feed.publicId}.xml"
+  />
+  <link
+    rel="hub"
+    href="https://${application.userConfiguration
+      .hostname}/feeds/${feed.publicId}/websub"
+  />
+  $${typeof feed.icon === "string" || typeof feed.emailIcon === "string"
+    ? html`<icon
+        >${feed.icon ??
+        feed.emailIcon ??
+        (() => {
+          throw new Error();
+        })()}</icon
+      >`
+    : html``}
+  <updated>${feedEntries[0]?.createdAt ?? "2000-01-01T00:00:00.000Z"}</updated>
+  <title>${feed.title}</title>
+  $${feedEntries.map(
+    (feedEntry) => html`
+      <entry>
+        <id>urn:kill-the-newsletter:${feedEntry.publicId}</id>
+        <link
+          rel="alternate"
+          type="text/html"
+          href="https://${application.userConfiguration
+            .hostname}/feeds/${feed.publicId}/entries/${feedEntry.publicId}.html"
+        />
+        $${application.database
+          .all<{
+            publicId: string;
+            type: string;
+            length: number;
+            name: string;
+          }>(sql`
+            select
+              "feedEntryEnclosures"."publicId" as "publicId",
+              "feedEntryEnclosures"."type" as "type",
+              "feedEntryEnclosures"."length" as "length",
+              "feedEntryEnclosures"."name" as "name"
+            from
+              "feedEntryEnclosures"
+              join "feedEntryEnclosureLinks" on "feedEntryEnclosureLinks"."feedEntry" = ${feedEntry.id}
+              and "feedEntryEnclosures"."id" = "feedEntryEnclosureLinks"."feedEntryEnclosure";
+          `)
+          .map(
+            (feedEntryEnclosure) => html`
+              <link
+                rel="enclosure"
+                type="${feedEntryEnclosure.type}"
+                length="${String(feedEntryEnclosure.length)}"
+                href="https://${application.userConfiguration
+                  .hostname}/files/${feedEntryEnclosure.publicId}/${feedEntryEnclosure.name}"
+              />
+            `,
+          )}
+        <published>${feedEntry.createdAt}</published>
+        <updated>${feedEntry.createdAt}</updated>
+        <author>
+          <name>${feedEntry.author ?? "Kill the Newsletter!"}</name>
+          <email>${feedEntry.author ?? "kill-the-newsletter@leafac.com"}</email>
+        </author>
+        <title>${feedEntry.title}</title>
+        <content type="html">
+          ${feedEntry.content}
+          ${html`
+            <hr />
+            <p>
+              <small>
+                <a
+                  href="https://${application.userConfiguration
+                    .hostname}/feeds/${feed.publicId}"
+                  >Kill the Newsletter! feed settings</a
+                >
+              </small>
+            </p>
+          `}
+        </content>
+      </entry>
+    `,
+  )}
+</feed>`;
 
 application.webServer?.push({
   method: "GET",
@@ -461,9 +444,7 @@ application.webServer?.push({
               required
               maxlength="200"
               autofocus
-              css="${css`
-                flex: 1;
-              `}"
+              css="${css` flex: 1; `}"
             />
             <div><button type="submit">Create feed</button></div>
           </div>
@@ -615,24 +596,25 @@ application.webServer?.push({
       throw "validation";
     const feed = application.database.get<{
       publicId: string;
-    }>(
-      sql`
-        select * from "feeds" where "id" = ${
-          application.database.run(
-            sql`
-              insert into "feeds" ("publicId", "title")
-              values (
-                ${cryptoRandomString({
-                  length: 40,
-                  characters: "abcdefghijklmnopqrstuvwxyz0123456789",
-                })},
-                ${request.body.title}
-              );
-            `,
-          ).lastInsertRowid
-        };
-      `,
-    )!;
+    }>(sql`
+      select
+        *
+      from
+        "feeds"
+      where
+        "id" = ${application.database.run(sql`
+          insert into
+            "feeds" ("publicId", "title")
+          values
+            (
+              ${cryptoRandomString({
+                length: 40,
+                characters: "abcdefghijklmnopqrstuvwxyz0123456789",
+              })},
+              ${request.body.title}
+            );
+        `).lastInsertRowid};
+    `)!;
     if (request.headers.accept === "application/json")
       response.setHeader("Content-Type", "application/json").send(
         JSON.stringify({
@@ -666,13 +648,18 @@ application.webServer?.push({
       title: string;
       icon: string | null;
       emailIcon: string | null;
-    }>(
-      sql`
-        select "id", "publicId", "title", "icon", "emailIcon"
-        from "feeds"
-        where "publicId" = ${request.pathname.feedPublicId};
-      `,
-    );
+    }>(sql`
+      select
+        "id",
+        "publicId",
+        "title",
+        "icon",
+        "emailIcon"
+      from
+        "feeds"
+      where
+        "publicId" = ${request.pathname.feedPublicId};
+    `);
     if (request.state.feed === undefined) return;
     response.setHeader("X-Robots-Tag", "none");
   },
@@ -714,13 +701,10 @@ application.webServer?.push({
             >
               <input
                 type="text"
-                value="${request.state.feed.publicId}@${
-                  application.userConfiguration.hostname
-                }"
+                value="${request.state.feed.publicId}@${application
+                  .userConfiguration.hostname}"
                 readonly
-                css="${css`
-                  flex: 1;
-                `}"
+                css="${css` flex: 1; `}"
                 javascript="${javascript`
                   this.onclick = () => {
                     this.select();
@@ -731,9 +715,14 @@ application.webServer?.push({
                 <button
                   type="button"
                   javascript="${javascript`
-                    const popover = radicallyStraightforward.popover({ element: this, trigger: "none" });
+                    const popover = radicallyStraightforward.popover({
+                      element: this,
+                      trigger: "none",
+                    });
                     this.onclick = async () => {
-                      await navigator.clipboard.writeText(${`${request.state.feed.publicId}@${application.userConfiguration.hostname}`});
+                      await navigator.clipboard.writeText(
+                        ${`${request.state.feed.publicId}@${application.userConfiguration.hostname}`},
+                      );
                       popover.showPopover();
                       await utilities.sleep(1000);
                       popover.hidePopover();
@@ -759,13 +748,10 @@ application.webServer?.push({
             >
               <input
                 type="text"
-                value="https://${
-                  application.userConfiguration.hostname
-                }/feeds/${request.state.feed.publicId}.xml"
+                value="https://${application.userConfiguration
+                  .hostname}/feeds/${request.state.feed.publicId}.xml"
                 readonly
-                css="${css`
-                  flex: 1;
-                `}"
+                css="${css` flex: 1; `}"
                 javascript="${javascript`
                   this.onclick = () => {
                     this.select();
@@ -776,11 +762,16 @@ application.webServer?.push({
                 <button
                   type="button"
                   javascript="${javascript`
-                    const popover = radicallyStraightforward.popover({ element: this, trigger: "none" });
+                    const popover = radicallyStraightforward.popover({
+                      element: this,
+                      trigger: "none",
+                    });
                     this.onclick = async () => {
-                      await navigator.clipboard.writeText(${`https://${
-                        application.userConfiguration.hostname
-                      }/feeds/${request.state.feed.publicId}.xml`});
+                      await navigator.clipboard.writeText(
+                        ${`https://${
+                          application.userConfiguration.hostname
+                        }/feeds/${request.state.feed.publicId}.xml`},
+                      );
                       popover.showPopover();
                       await utilities.sleep(1000);
                       popover.hidePopover();
@@ -816,9 +807,7 @@ application.webServer?.push({
                   value="${request.state.feed.title}"
                   required
                   maxlength="200"
-                  css="${css`
-                    width: 100%;
-                  `}"
+                  css="${css` width: 100%; `}"
                 />
               </label>
             </div>
@@ -830,16 +819,15 @@ application.webServer?.push({
                 placeholder="https://example.com/favicon.ico"
                 value="${request.state.feed.icon ?? ""}"
                 maxlength="200"
-                css="${css`
-                  width: 100%;
-                `}"
+                css="${css` width: 100%; `}"
                 javascript="${javascript`
                   this.onvalidate = () => {
                     try {
                       new URL(this.value);
-                    }
-                    catch {
-                      throw new radicallyStraightforward.ValidationError("Invalid URL.");
+                    } catch {
+                      throw new radicallyStraightforward.ValidationError(
+                        "Invalid URL.",
+                      );
                     }
                   };
                 `}"
@@ -881,13 +869,13 @@ application.webServer?.push({
                 type="text"
                 placeholder="${request.state.feed.title}"
                 required
-                css="${css`
-                  width: 100%;
-                `}"
+                css="${css` width: 100%; `}"
                 javascript="${javascript`
                   this.onvalidate = () => {
                     if (this.value !== ${request.state.feed.title})
-                      throw new radicallyStraightforward.ValidationError(${`Incorrect feed title confirmation: “${request.state.feed.title}”`});
+                      throw new radicallyStraightforward.ValidationError(
+                        ${`Incorrect feed title confirmation: “${request.state.feed.title}”`},
+                      );
                   };
                 `}"
               />
@@ -931,15 +919,14 @@ application.webServer?.push({
           })()))
     )
       throw "validation";
-    application.database.run(
-      sql`
-        update "feeds"
-        set
-          "title" = ${request.body.title},
-          "icon" = ${request.body.icon.trim() === "" ? null : request.body.icon}
-        where "id" = ${request.state.feed.id};
-      `,
-    );
+    application.database.run(sql`
+      update "feeds"
+      set
+        "title" = ${request.body.title},
+        "icon" = ${request.body.icon.trim() === "" ? null : request.body.icon}
+      where
+        "id" = ${request.state.feed.id};
+    `);
     response.setFlash!(html`
       <div class="flash--green">Feed settings updated successfully.</div>
     `);
@@ -962,32 +949,35 @@ application.webServer?.push({
   ) => {
     if (request.state.feed === undefined) return;
     application.database.transaction(() => {
-      application.database.run(
-        sql`
-          delete from "feedWebSubSubscriptions" where "feed" = ${request.state.feed!.id};
-        `,
-      );
-      for (const feedEntry of application.database.all<{ id: number }>(
-        sql`
-          select "id" from "feedEntries" where "feed" = ${request.state.feed!.id};
-        `,
-      )) {
-        application.database.run(
-          sql`
-            delete from "feedEntryEnclosureLinks" where "feedEntry" = ${feedEntry.id};
-          `,
-        );
-        application.database.run(
-          sql`
-            delete from "feedEntries" where "id" = ${feedEntry.id};
-          `,
-        );
+      application.database.run(sql`
+        delete from "feedWebSubSubscriptions"
+        where
+          "feed" = ${request.state.feed!.id};
+      `);
+      for (const feedEntry of application.database.all<{ id: number }>(sql`
+        select
+          "id"
+        from
+          "feedEntries"
+        where
+          "feed" = ${request.state.feed!.id};
+      `)) {
+        application.database.run(sql`
+          delete from "feedEntryEnclosureLinks"
+          where
+            "feedEntry" = ${feedEntry.id};
+        `);
+        application.database.run(sql`
+          delete from "feedEntries"
+          where
+            "id" = ${feedEntry.id};
+        `);
       }
-      application.database.run(
-        sql`
-          delete from "feeds" where "id" = ${request.state.feed!.id};
-        `,
-      );
+      application.database.run(sql`
+        delete from "feeds"
+        where
+          "id" = ${request.state.feed!.id};
+      `);
     });
     response.setFlash!(html`
       <div class="flash--green">Feed deleted successfully.</div>
@@ -1017,14 +1007,21 @@ application.webServer?.push({
       author: string | null;
       title: string;
       content: string;
-    }>(
-      sql`
-        select "id", "publicId", "createdAt", "author", "title", "content"
-        from "feedEntries"
-        where "feed" = ${request.state.feed.id}
-        order by "id" desc;
-      `,
-    );
+    }>(sql`
+      select
+        "id",
+        "publicId",
+        "createdAt",
+        "author",
+        "title",
+        "content"
+      from
+        "feedEntries"
+      where
+        "feed" = ${request.state.feed.id}
+      order by
+        "id" desc;
+    `);
     response
       .setHeader("Content-Type", "application/atom+xml; charset=utf-8")
       .send(
@@ -1055,15 +1052,15 @@ application.webServer?.push({
       return;
     const feedEntry = application.database.get<{
       content: string;
-    }>(
-      sql`
-        select "feedEntries"."content" as "content"
-        from "feedEntries"
-        where
-          "feedEntries"."feed" = ${request.state.feed.id} and
-          "feedEntries"."publicId" = ${request.pathname.feedEntryPublicId};
-      `,
-    );
+    }>(sql`
+      select
+        "feedEntries"."content" as "content"
+      from
+        "feedEntries"
+      where
+        "feedEntries"."feed" = ${request.state.feed.id}
+        and "feedEntries"."publicId" = ${request.pathname.feedEntryPublicId};
+    `);
     if (feedEntry === undefined) return;
     response
       .setHeader(
@@ -1122,26 +1119,26 @@ application.webServer?.push({
       (typeof request.body["hub.secret"] === "string" &&
         request.body["hub.secret"].length === 0) ||
       (request.body["hub.mode"] === "subscribe" &&
-        application.database.get<{ count: number }>(
-          sql`
-            select count(*) as "count"
-            from "feedWebSubSubscriptions"
-            where
-              "feed" = ${request.state.feed.id} and
-              "callback" != ${request.body["hub.callback"]};
-          `,
-        )!.count > 10)
+        application.database.get<{ count: number }>(sql`
+          select
+            count(*) as "count"
+          from
+            "feedWebSubSubscriptions"
+          where
+            "feed" = ${request.state.feed.id}
+            and "callback" != ${request.body["hub.callback"]};
+        `)!.count > 10)
     )
       throw "validation";
-    const feedWebSubSubscription = application.database.get<{ id: number }>(
-      sql`
-        select "id"
-        from "feedWebSubSubscriptions"
-        where
-          "feed" = ${request.state.feed!.id} and
-          "callback" = ${request.body["hub.callback"]};
-      `,
-    );
+    const feedWebSubSubscription = application.database.get<{ id: number }>(sql`
+      select
+        "id"
+      from
+        "feedWebSubSubscriptions"
+      where
+        "feed" = ${request.state.feed!.id}
+        and "callback" = ${request.body["hub.callback"]};
+    `);
     if (
       request.body["hub.mode"] === "unsubscribe" &&
       feedWebSubSubscription === undefined
@@ -1183,25 +1180,26 @@ if (application.commandLineArguments.values.type === "backgroundJobWorker")
       async (parameters) => {
         const feed = application.database.get<{
           id: number;
-        }>(
-          sql`
-            select "id"
-            from "feeds"
-            where "id" = ${parameters.feedId};
-          `,
-        );
+        }>(sql`
+          select
+            "id"
+          from
+            "feeds"
+          where
+            "id" = ${parameters.feedId};
+        `);
         if (feed === undefined) return;
         const feedWebSubSubscription = application.database.get<{
           id: number;
-        }>(
-          sql`
-            select "id"
-            from "feedWebSubSubscriptions"
-            where
-              "feed" = ${feed.id} and
-              "callback" = ${parameters["hub.callback"]};
-          `,
-        );
+        }>(sql`
+          select
+            "id"
+          from
+            "feedWebSubSubscriptions"
+          where
+            "feed" = ${feed.id}
+            and "callback" = ${parameters["hub.callback"]};
+        `);
         if (
           parameters["hub.mode"] === "unsubscribe" &&
           feedWebSubSubscription === undefined
@@ -1236,38 +1234,32 @@ if (application.commandLineArguments.values.type === "backgroundJobWorker")
           return;
         if (parameters["hub.mode"] === "subscribe") {
           if (feedWebSubSubscription === undefined)
-            application.database.run(
-              sql`
-                insert into "feedWebSubSubscriptions" (
-                  "feed",
-                  "createdAt",
-                  "callback",
-                  "secret"
-                )
-                values (
+            application.database.run(sql`
+              insert into
+                "feedWebSubSubscriptions" ("feed", "createdAt", "callback", "secret")
+              values
+                (
                   ${feed.id},
                   ${Temporal.Now.instant().toString()},
                   ${parameters["hub.callback"]},
                   ${parameters["hub.secret"] ?? null}
                 );
-              `,
-            );
+            `);
           else
-            application.database.run(
-              sql`
-                update "feedWebSubSubscriptions"
-                set
-                  "createdAt" = ${Temporal.Now.instant().toString()},
-                  "secret" = ${parameters["hub.secret"] ?? null}
-                where "id" = ${feedWebSubSubscription.id};
-              `,
-            );
+            application.database.run(sql`
+              update "feedWebSubSubscriptions"
+              set
+                "createdAt" = ${Temporal.Now.instant().toString()},
+                "secret" = ${parameters["hub.secret"] ?? null}
+              where
+                "id" = ${feedWebSubSubscription.id};
+            `);
         } else if (parameters["hub.mode"] === "unsubscribe")
-          application.database.run(
-            sql`
-              delete from "feedWebSubSubscriptions" where "id" = ${feedWebSubSubscription!.id};
-            `,
-          );
+          application.database.run(sql`
+            delete from "feedWebSubSubscriptions"
+            where
+              "id" = ${feedWebSubSubscription!.id};
+          `);
         else throw new Error();
       },
     );
@@ -1379,11 +1371,15 @@ if (application.commandLineArguments.values.type === "emailServer") {
         const feed = application.database.get<{
           id: number;
           publicId: string;
-        }>(
-          sql`
-            select "id", "publicId" from "feeds" where "publicId" = ${feedPublicId};
-          `,
-        );
+        }>(sql`
+          select
+            "id",
+            "publicId"
+          from
+            "feeds"
+          where
+            "publicId" = ${feedPublicId};
+        `);
         if (feed === undefined) throw new Error();
         session.states.push({ feed });
       },
@@ -1425,36 +1421,30 @@ if (application.commandLineArguments.values.type === "emailServer") {
               id: number;
               publicId: string;
               name: string;
-            }>(
-              sql`
-                select * from "feedEntryEnclosures" where "id" = ${
-                  application.database.run(
-                    sql`
-                      insert into "feedEntryEnclosures" (
-                        "publicId",
-                        "type",
-                        "length",
-                        "name"
-                      )
-                      values (
-                        ${cryptoRandomString({
-                          length: 40,
-                          characters: "abcdefghijklmnopqrstuvwxyz0123456789",
-                        })},
-                        ${attachment.mimeType},
-                        ${content.length},
-                        ${
-                          attachment.filename?.replaceAll(
-                            /[^A-Za-z0-9_.-]/g,
-                            "-",
-                          ) ?? "untitled"
-                        }
-                      );
-                    `,
-                  ).lastInsertRowid
-                };
-              `,
-            )!;
+            }>(sql`
+              select
+                *
+              from
+                "feedEntryEnclosures"
+              where
+                "id" = ${application.database.run(sql`
+                  insert into
+                    "feedEntryEnclosures" ("publicId", "type", "length", "name")
+                  values
+                    (
+                      ${cryptoRandomString({
+                        length: 40,
+                        characters: "abcdefghijklmnopqrstuvwxyz0123456789",
+                      })},
+                      ${attachment.mimeType},
+                      ${content.length},
+                      ${attachment.filename?.replaceAll(
+                        /[^A-Za-z0-9_.-]/g,
+                        "-",
+                      ) ?? "untitled"}
+                    );
+                `).lastInsertRowid};
+            `)!;
             await fs.mkdir(
               path.join(
                 application.userConfiguration.dataDirectory,
@@ -1491,73 +1481,77 @@ if (application.commandLineArguments.values.type === "emailServer") {
           }
           for (const state of session.states)
             application.database.transaction(() => {
-              application.database.run(
-                sql`
-                  update "feeds"
-                  set "emailIcon" = ${`https://${(session.envelope.mailFrom as smtpServer.SMTPServerAddress).address.split("@")[1]}/favicon.ico`}
-                  where "id" = ${state.feed.id};
-                `,
-              );
+              application.database.run(sql`
+                update "feeds"
+                set
+                  "emailIcon" = ${`https://${(session.envelope.mailFrom as smtpServer.SMTPServerAddress).address.split("@")[1]}/favicon.ico`}
+                where
+                  "id" = ${state.feed.id};
+              `);
               const feedEntry = application.database.get<{
                 id: number;
                 publicId: string;
-              }>(
-                sql`
-                  select * from "feedEntries" where "id" = ${
-                    application.database.run(
-                      sql`
-                        insert into "feedEntries" (
-                          "publicId",
-                          "feed",
-                          "createdAt",
-                          "author",
-                          "title",
-                          "content"
-                        )
-                        values (
-                          ${cryptoRandomString({
-                            length: 40,
-                            characters: "abcdefghijklmnopqrstuvwxyz0123456789",
-                          })},
-                          ${state.feed.id},
-                          ${Temporal.Now.instant().toString()},
-                          ${(session.envelope.mailFrom as smtpServer.SMTPServerAddress).address},
-                          ${email.subject ?? "Untitled"},
-                          ${html`
-                            <!doctype html>
-                            $${emailBodyDOM.outerHTML}
-                          `}
-                        );
-                      `,
-                    ).lastInsertRowid
-                  };
-                `,
-              )!;
+              }>(sql`
+                select
+                  *
+                from
+                  "feedEntries"
+                where
+                  "id" = ${application.database.run(sql`
+                    insert into
+                      "feedEntries" (
+                        "publicId",
+                        "feed",
+                        "createdAt",
+                        "author",
+                        "title",
+                        "content"
+                      )
+                    values
+                      (
+                        ${cryptoRandomString({
+                          length: 40,
+                          characters: "abcdefghijklmnopqrstuvwxyz0123456789",
+                        })},
+                        ${state.feed.id},
+                        ${Temporal.Now.instant().toString()},
+                        ${(
+                          session.envelope
+                            .mailFrom as smtpServer.SMTPServerAddress
+                        ).address},
+                        ${email.subject ?? "Untitled"},
+                        ${html` <!doctype html> $${emailBodyDOM.outerHTML} `}
+                      );
+                  `).lastInsertRowid};
+              `)!;
               for (const feedEntryEnclosure of feedEntryEnclosures)
-                application.database.run(
-                  sql`
-                    insert into "feedEntryEnclosureLinks" (
-                      "feedEntry",
-                      "feedEntryEnclosure"
-                    ) values (
+                application.database.run(sql`
+                  insert into
+                    "feedEntryEnclosureLinks" ("feedEntry", "feedEntryEnclosure")
+                  values
+                    (
                       ${feedEntry.id},
                       ${feedEntryEnclosure.id}
                     );
-                  `,
-                );
+                `);
               const deletedFeedEntries = application.database.all<{
                 id: number;
                 publicId: string;
                 title: string;
                 content: string;
-              }>(
-                sql`
-                  select "id", "publicId", "title", "content"
-                  from "feedEntries"
-                  where "feed" = ${state.feed.id}
-                  order by "id" asc;
-                `,
-              );
+              }>(sql`
+                select
+                  "id",
+                  "publicId",
+                  "title",
+                  "content"
+                from
+                  "feedEntries"
+                where
+                  "feed" = ${state.feed.id}
+                order by
+                  "id" asc;
+              `);
               let feedLength = 0;
               while (0 < deletedFeedEntries.length) {
                 const feedEntry = deletedFeedEntries.pop()!;
@@ -1565,24 +1559,27 @@ if (application.commandLineArguments.values.type === "emailServer") {
                 if (512 * 2 ** 10 < feedLength) break;
               }
               for (const deletedFeedEntry of deletedFeedEntries) {
-                application.database.run(
-                  sql`
-                    delete from "feedEntryEnclosureLinks" where "feedEntry" = ${deletedFeedEntry.id};
-                  `,
-                );
-                application.database.run(
-                  sql`
-                    delete from "feedEntries" where "id" = ${deletedFeedEntry.id};
-                  `,
-                );
+                application.database.run(sql`
+                  delete from "feedEntryEnclosureLinks"
+                  where
+                    "feedEntry" = ${deletedFeedEntry.id};
+                `);
+                application.database.run(sql`
+                  delete from "feedEntries"
+                  where
+                    "id" = ${deletedFeedEntry.id};
+                `);
               }
               for (const feedWebSubSubscription of application.database.all<{
                 id: number;
-              }>(
-                sql`
-                  select "id" from "feedWebSubSubscriptions" where "feed" = ${state.feed.id};
-                `,
-              ))
+              }>(sql`
+                select
+                  "id"
+                from
+                  "feedWebSubSubscriptions"
+                where
+                  "feed" = ${state.feed.id};
+              `))
                 application.database.backgroundJob({
                   type: "feedWebSubSubscriptions.dispatch",
                   parameters: {
@@ -1647,13 +1644,17 @@ if (application.commandLineArguments.values.type === "backgroundJobWorker") {
           title: string;
           icon: string | null;
           emailIcon: string | null;
-        }>(
-          sql`
-            select "publicId", "title", "icon", "emailIcon"
-            from "feeds"
-            where "id" = ${parameters.feedId};
-          `,
-        );
+        }>(sql`
+          select
+            "publicId",
+            "title",
+            "icon",
+            "emailIcon"
+          from
+            "feeds"
+          where
+            "id" = ${parameters.feedId};
+        `);
         if (feed === undefined) return;
         const feedEntry = application.database.get<{
           id: number;
@@ -1662,25 +1663,34 @@ if (application.commandLineArguments.values.type === "backgroundJobWorker") {
           author: string | null;
           title: string;
           content: string;
-        }>(
-          sql`
-            select "id", "publicId", "createdAt", "author", "title", "content"
-            from "feedEntries"
-            where "id" = ${parameters.feedEntryId};
-          `,
-        );
+        }>(sql`
+          select
+            "id",
+            "publicId",
+            "createdAt",
+            "author",
+            "title",
+            "content"
+          from
+            "feedEntries"
+          where
+            "id" = ${parameters.feedEntryId};
+        `);
         if (feedEntry === undefined) return;
         const feedWebSubSubscription = application.database.get<{
           id: number;
           callback: string;
           secret: string | null;
-        }>(
-          sql`
-            select "id", "callback", "secret"
-            from "feedWebSubSubscriptions"
-            where "id" = ${parameters.feedWebSubSubscriptionId};
-          `,
-        );
+        }>(sql`
+          select
+            "id",
+            "callback",
+            "secret"
+          from
+            "feedWebSubSubscriptions"
+          where
+            "id" = ${parameters.feedWebSubSubscriptionId};
+        `);
         if (feedWebSubSubscription === undefined) return;
         const body = application.partials.feed({
           feed,
@@ -1705,11 +1715,11 @@ if (application.commandLineArguments.values.type === "backgroundJobWorker") {
           body,
         });
         if (response.status === 410)
-          application.database.run(
-            sql`
-              delete from "feedWebSubSubscriptions" where "id" = ${feedWebSubSubscription.id};
-            `,
-          );
+          application.database.run(sql`
+            delete from "feedWebSubSubscriptions"
+            where
+              "id" = ${feedWebSubSubscription.id};
+          `);
         else if (String(response.status).startsWith("4"))
           utilities.log(
             "feedWebSubSubscriptions.dispatch",
@@ -1725,38 +1735,42 @@ if (application.commandLineArguments.values.type === "backgroundJobWorker") {
     async () => {
       for (const feedEntry of application.database.all<{
         id: number;
-      }>(
-        sql`
-          select "id"
-          from "feedEntries"
-          where "createdAt" < ${Temporal.Now.zonedDateTimeISO().subtract({ days: 30 }).toInstant().toString()};
-        `,
-      )) {
-        application.database.run(
-          sql`
-            delete from "feedEntryEnclosureLinks" where "feedEntry" = ${feedEntry.id};
-          `,
-        );
-        application.database.run(
-          sql`
-            delete from "feedEntries" where "id" = ${feedEntry.id};
-          `,
-        );
+      }>(sql`
+        select
+          "id"
+        from
+          "feedEntries"
+        where
+          "createdAt" < ${Temporal.Now.zonedDateTimeISO()
+            .subtract({ days: 30 })
+            .toInstant()
+            .toString()};
+      `)) {
+        application.database.run(sql`
+          delete from "feedEntryEnclosureLinks"
+          where
+            "feedEntry" = ${feedEntry.id};
+        `);
+        application.database.run(sql`
+          delete from "feedEntries"
+          where
+            "id" = ${feedEntry.id};
+        `);
       }
 
       for (const feedEntryEnclosure of application.database.all<{
         id: number;
         publicId: string;
-      }>(
-        sql`
-          select
-            "feedEntryEnclosures"."id" as "id",
-            "feedEntryEnclosures"."publicId" as "publicId"
-          from "feedEntryEnclosures"
+      }>(sql`
+        select
+          "feedEntryEnclosures"."id" as "id",
+          "feedEntryEnclosures"."publicId" as "publicId"
+        from
+          "feedEntryEnclosures"
           left join "feedEntryEnclosureLinks" on "feedEntryEnclosures"."id" = "feedEntryEnclosureLinks"."feedEntryEnclosure"
-          where "feedEntryEnclosureLinks"."id" is null;
-        `,
-      )) {
+        where
+          "feedEntryEnclosureLinks"."id" is null;
+      `)) {
         await fs.rm(
           path.join(
             application.userConfiguration.dataDirectory,
@@ -1765,18 +1779,21 @@ if (application.commandLineArguments.values.type === "backgroundJobWorker") {
           ),
           { recursive: true, force: true },
         );
-        application.database.run(
-          sql`
-            delete from "feedEntryEnclosures" where "id" = ${feedEntryEnclosure.id};
-          `,
-        );
+        application.database.run(sql`
+          delete from "feedEntryEnclosures"
+          where
+            "id" = ${feedEntryEnclosure.id};
+        `);
       }
 
-      application.database.run(
-        sql`
-          delete from "feedWebSubSubscriptions" where "createdAt" < ${Temporal.Now.zonedDateTimeISO().subtract({ days: 1 }).toInstant().toString()};
-        `,
-      );
+      application.database.run(sql`
+        delete from "feedWebSubSubscriptions"
+        where
+          "createdAt" < ${Temporal.Now.zonedDateTimeISO()
+            .subtract({ days: 1 })
+            .toInstant()
+            .toString()};
+      `);
     },
   );
 }
@@ -1789,7 +1806,9 @@ if (application.commandLineArguments.values.type === "initialize") {
         "reference" TEXT NOT NULL UNIQUE,
         "title" TEXT NOT NULL
       ) STRICT;
+
       CREATE INDEX "feedsReference" ON "feeds" ("reference");
+
       CREATE TABLE "entries" (
         "id" INTEGER PRIMARY KEY AUTOINCREMENT,
         "reference" TEXT NOT NULL UNIQUE,
@@ -1798,80 +1817,136 @@ if (application.commandLineArguments.values.type === "initialize") {
         "title" TEXT NOT NULL,
         "content" TEXT NOT NULL
       ) STRICT;
+
       CREATE INDEX "entriesReference" ON "entries" ("reference");
+
       CREATE INDEX "entriesFeed" ON "entries" ("feed");
     `,
 
     (database) => {
-      database.execute(
-        sql`
-          alter table "feeds" rename to "old_feeds";
-          alter table "entries" rename to "old_entries";
+      database.execute(sql`
+        alter table "feeds"
+        rename to "old_feeds";
 
-          create table "feeds" (
-            "id" integer primary key autoincrement,
-            "externalId" text not null unique,
-            "title" text not null
-          ) strict;
-          create index "feeds_externalId" on "feeds" ("externalId");
-          create table "feedEntries" (
-            "id" integer primary key autoincrement,
-            "externalId" text not null unique,
-            "feed" integer not null references "feeds",
-            "createdAt" text not null,
-            "title" text not null,
-            "content" text not null
-          ) strict;
-          create index "feedEntries_externalId" on "feedEntries" ("externalId");
-          create index "feedEntries_feed" on "feedEntries" ("feed");
+        alter table "entries"
+        rename to "old_entries";
 
-          insert into "feeds" ("id", "externalId", "title")
-          select "id", "reference", "title" from "old_feeds" order by "id" asc;
-          insert into "feedEntries" ("id", "externalId", "feed", "createdAt", "title", "content")
-          select "id", "reference", "feed", "createdAt", "title", "content" from "old_entries" order by "id" asc;
+        create table "feeds" (
+          "id" integer primary key autoincrement,
+          "externalId" text not null unique,
+          "title" text not null
+        ) strict;
 
-          drop table "old_feeds";
-          drop table "old_entries";
-        `,
-      );
+        create index "feeds_externalId" on "feeds" ("externalId");
+
+        create table "feedEntries" (
+          "id" integer primary key autoincrement,
+          "externalId" text not null unique,
+          "feed" integer not null references "feeds",
+          "createdAt" text not null,
+          "title" text not null,
+          "content" text not null
+        ) strict;
+
+        create index "feedEntries_externalId" on "feedEntries" ("externalId");
+
+        create index "feedEntries_feed" on "feedEntries" ("feed");
+
+        insert into
+          "feeds" ("id", "externalId", "title")
+        select
+          "id",
+          "reference",
+          "title"
+        from
+          "old_feeds"
+        order by
+          "id" asc;
+
+        insert into
+          "feedEntries" (
+            "id",
+            "externalId",
+            "feed",
+            "createdAt",
+            "title",
+            "content"
+          )
+        select
+          "id",
+          "reference",
+          "feed",
+          "createdAt",
+          "title",
+          "content"
+        from
+          "old_entries"
+        order by
+          "id" asc;
+
+        drop table "old_feeds";
+
+        drop table "old_entries";
+      `);
 
       if (application.userConfiguration.environment === "development") {
-        const feed = database.get<{ id: number }>(
-          sql`
-            select * from "feeds" where "id" = ${
-              database.run(
-                sql`
-                  insert into "feeds" ("externalId", "title")
-                  values (${"r5bsqg3w6gqrsv7m59f1"}, ${"Example of a feed"});
-                `,
-              ).lastInsertRowid
-            };
-          `,
-        )!;
-        database.run(
-          sql`
-            insert into "feedEntries" ("externalId", "feed", "createdAt", "title", "content")
-            values (
+        const feed = database.get<{ id: number }>(sql`
+          select
+            *
+          from
+            "feeds"
+          where
+            "id" = ${database.run(sql`
+              insert into
+                "feeds" ("externalId", "title")
+              values
+                (
+                  ${"r5bsqg3w6gqrsv7m59f1"},
+                  ${"Example of a feed"}
+                );
+            `).lastInsertRowid};
+        `)!;
+        database.run(sql`
+          insert into
+            "feedEntries" (
+              "externalId",
+              "feed",
+              "createdAt",
+              "title",
+              "content"
+            )
+          values
+            (
               ${"fjdkqejwpk22"},
               ${feed.id},
               ${Temporal.Now.instant().toString()},
               ${"Example of a feed entry"},
-              ${html`<p>Hello <strong>World</strong> <img src="https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg" /></p>`}
+              ${html`<p>
+                Hello <strong>World</strong>
+                <img
+                  src="https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg"
+                />
+              </p>`}
             );
-          `,
-        );
-        database.run(
-          sql`
-            insert into "feedEntries" ("externalId", "feed", "createdAt", "title", "content")
-            values (
+        `);
+        database.run(sql`
+          insert into
+            "feedEntries" (
+              "externalId",
+              "feed",
+              "createdAt",
+              "title",
+              "content"
+            )
+          values
+            (
               ${"fjrl1k4j234"},
               ${feed.id},
               ${Temporal.Now.instant().toString()},
               ${"Another example of a feed entry"},
               ${html`<p>Hello <strong>World</strong></p>`}
             );
-          `,
-        );
+        `);
       }
     },
 
@@ -1881,7 +1956,9 @@ if (application.commandLineArguments.values.type === "initialize") {
         "feed" integer not null references "feeds",
         "createdAt" text not null
       ) strict;
+
       create index "feedVisualizations_feed" on "feedVisualizations" ("feed");
+
       create index "feedVisualizations_createdAt" on "feedVisualizations" ("createdAt");
     `,
 
@@ -1894,8 +1971,11 @@ if (application.commandLineArguments.values.type === "initialize") {
         "secret" text null,
         unique ("feed", "callback")
       ) strict;
+
       create index "feedWebSubSubscriptions_feed" on "feedWebSubSubscriptions" ("feed");
+
       create index "feedWebSubSubscriptions_createdAt" on "feedWebSubSubscriptions" ("createdAt");
+
       create index "feedWebSubSubscriptions_callback" on "feedWebSubSubscriptions" ("callback");
     `,
 
@@ -1913,50 +1993,82 @@ if (application.commandLineArguments.values.type === "initialize") {
         "feedEntry" integer not null references "feedEntries",
         "feedEntryEnclosure" integer not null references "feedEntryEnclosures"
       ) strict;
+
       create index "feedEntryEnclosureLinks_feedEntry" on "feedEntryEnclosureLinks" ("feedEntry");
+
       create index "feedEntryEnclosureLinks_feedEntryEnclosure" on "feedEntryEnclosureLinks" ("feedEntryEnclosure");
     `,
 
     sql`
-      alter table "feeds" add column "icon" text null;
-      alter table "feedEntries" add column "author" text null;
+      alter table "feeds"
+      add column "icon" text null;
+
+      alter table "feedEntries"
+      add column "author" text null;
     `,
 
     sql`
-      alter table "feeds" rename column "icon" to "emailIcon";
-      alter table "feeds" add column "icon" text null;
+      alter table "feeds"
+      rename column "icon" to "emailIcon";
+
+      alter table "feeds"
+      add column "icon" text null;
     `,
 
     sql`
-      alter table "feeds" rename column "externalId" to "publicId";
-      alter table "feedEntries" rename column "externalId" to "publicId";
-      alter table "feedEntryEnclosures" rename column "externalId" to "publicId";
+      alter table "feeds"
+      rename column "externalId" to "publicId";
+
+      alter table "feedEntries"
+      rename column "externalId" to "publicId";
+
+      alter table "feedEntryEnclosures"
+      rename column "externalId" to "publicId";
 
       drop index "feeds_externalId";
+
       drop index "feedEntries_externalId";
+
       drop index "feedEntries_feed";
+
       drop index "feedVisualizations_feed";
+
       drop index "feedVisualizations_createdAt";
+
       drop index "feedWebSubSubscriptions_feed";
+
       drop index "feedWebSubSubscriptions_createdAt";
+
       drop index "feedWebSubSubscriptions_callback";
+
       drop index "feedEntryEnclosureLinks_feedEntry";
+
       drop index "feedEntryEnclosureLinks_feedEntryEnclosure";
 
       create index "index_feeds_publicId" on "feeds" ("publicId");
+
       create index "index_feedEntries_publicId" on "feedEntries" ("publicId");
+
       create index "index_feedEntries_feed" on "feedEntries" ("feed");
+
       create index "index_feedVisualizations_feed" on "feedVisualizations" ("feed");
+
       create index "index_feedVisualizations_createdAt" on "feedVisualizations" ("createdAt");
+
       create index "index_feedWebSubSubscriptions_feed" on "feedWebSubSubscriptions" ("feed");
+
       create index "index_feedWebSubSubscriptions_createdAt" on "feedWebSubSubscriptions" ("createdAt");
+
       create index "index_feedWebSubSubscriptions_callback" on "feedWebSubSubscriptions" ("callback");
+
       create index "index_feedEntryEnclosureLinks_feedEntry" on "feedEntryEnclosureLinks" ("feedEntry");
+
       create index "index_feedEntryEnclosureLinks_feedEntryEnclosure" on "feedEntryEnclosureLinks" ("feedEntryEnclosure");
     `,
 
     sql`
       drop table "feedVisualizations";
+
       create index "index_feedEntries_createdAt" on "feedEntries" ("createdAt");
     `,
   );
