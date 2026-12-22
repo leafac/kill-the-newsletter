@@ -8,19 +8,19 @@
   "dependencies": {
     "crypto-random-string": "^6.0.0",
     "linkedom": "^0.18.15",
-    "postal-mime": "^4.2.1",
+    "postal-mime": "^4.3.0",
     "radically-straightforward": "^1.0.2",
-    "smtp-server": "^3.22.0"
+    "smtp-server": "^3.23.0"
   },
   "devDependencies": {
     "@fontsource-variable/roboto-flex": "^5.3.2",
     "@types/node": "^26.6.12",
     "@types/smtp-server": "^3.5.13",
     "bootstrap-icons": "^1.13.2",
-    "nodemailer": "^10.6.7",
+    "nodemailer": "^11.1.0",
     "nodemon": "^3.1.14",
     "prettier": "^3.10.3",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "allowScripts": {
     "fsevents": true,
